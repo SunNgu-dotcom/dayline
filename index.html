@@ -618,7 +618,14 @@ async function decode(img){
   try{const Z=await loadZX();const res=await new Z.BrowserMultiFormatReader().decodeFromImageElement(img);return res.getText()}catch(e){return null}
 }
 function busy(msg){$('#aiout').innerHTML=`<div style="display:flex;gap:12px;align-items:center;padding:16px 0"><div class="spin"></div><span>${esc(msg)}</span></div>`}
-const getKey=()=>{try{return localStorage.getItem(LS+'apikey')||''}catch(e){return''}};
+/* key kept in memory, localStorage and IndexedDB so one blocked store doesn't lose it */
+let memKey='';
+const idb=(mode,fn)=>new Promise((ok,no)=>{try{const r=indexedDB.open('dayline',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onerror=()=>no(r.error);r.onsuccess=()=>{const t=r.result.transaction('kv',mode),q=fn(t.objectStore('kv'));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>no(t.error)}}catch(e){no(e)}});
+const getKey=()=>{if(memKey)return memKey;try{memKey=localStorage.getItem(LS+'apikey')||''}catch(e){}return memKey};
+function setKey(k){memKey=k;let ok=false;try{if(k)localStorage.setItem(LS+'apikey',k);else localStorage.removeItem(LS+'apikey');ok=localStorage.getItem(LS+'apikey')===(k||null)}catch(e){}idb('readwrite',st=>k?st.put(k,'apikey'):st.delete('apikey')).catch(()=>{});return ok}
+const storeOK=(()=>{try{localStorage.setItem(LS+'_t','1');const v=localStorage.getItem(LS+'_t');localStorage.removeItem(LS+'_t');return v==='1'}catch(e){return false}})();
+navigator.storage?.persist?.().catch(()=>{});
+if(!getKey())idb('readonly',st=>st.get('apikey')).then(k=>{if(k&&!memKey){memKey=k;try{localStorage.setItem(LS+'apikey',k)}catch(e){}if($('#fbody'))fBody()}}).catch(()=>{});
 function keyHtml(){const k=getKey();return k?`<p class="note">Key saved on this phone (ends in ${esc(k.slice(-4))}). Plate photos are on.</p><button class="btn ghost w" data-a="delkey">Remove key</button>`:`<form id="keyform"><label class="lbl" for="keyin">Claude API key</label><input type="password" id="keyin" placeholder="sk-ant-..." autocomplete="off"><button class="btn w" style="margin-top:10px">Save key</button></form><p class="note">Get one at platform.claude.com: sign in, open API keys, create a key, and add a few dollars of credit. The key is saved only on this phone and sent only to Anthropic. Anyone you share the app with adds their own key.</p>`}
 let SDKP=null;
 const getSDK=()=>SDKP||(SDKP=import('./anthropic.js').catch(e=>{SDKP=null;throw e}));
@@ -760,7 +767,7 @@ document.addEventListener('click',async e=>{
   else if(a==='site'){document.querySelectorAll('#sheet [data-a=site]').forEach(x=>x.classList.toggle('on',x===b))}
   else if(a==='savedose'){const p=H.protos.find(x=>x.id===d.id);if(!p)return;const site=document.querySelector('#sheet [data-a=site].on')?.dataset.s||'';day.doses=day.doses||[];const t=dk(cur)===dk(t0())?Date.now():new Date(cur).setHours(new Date().getHours(),new Date().getMinutes());day.doses.push({id:nid(),pid:p.id,name:p.name,dose:+$('#dz').value||0,unit:p.unit,site,note:$('#dn').value.trim().slice(0,200),t});if(site){H.last=site;save('health',H)}saveDay();closeSheet();render();toast('Dose logged')}
   else if(a==='deldose'){day.doses=(day.doses||[]).filter(x=>x.id!==d.id);saveDay();render()}
-  else if(a==='delkey'){try{localStorage.removeItem(LS+'apikey')}catch(err){}toast('Key removed');if($('#fbody'))fBody();else setSheet()}
+  else if(a==='delkey'){setKey('');toast('Key removed');if($('#fbody'))fBody();else setSheet()}
   else if(a==='cam')startCam();
   else if(a==='export')exportData();
   else if(a==='delfood'){day.food=day.food.filter(f=>f.id!==d.id);saveDay();render()}
@@ -769,11 +776,12 @@ document.addEventListener('submit',e=>{if(e.target.id==='todoform'){e.preventDef
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.f&&day.workout){day.workout.ex[+t.dataset.i].sets[+t.dataset.j][t.dataset.f]=t.value;saveDay()}});
 document.addEventListener('input',e=>{if(['rv','rw','rd','ru'].includes(e.target.id))calc()});
 document.addEventListener('submit',e=>{if(e.target.id==='wform'){e.preventDefault();const v=parseFloat($('#win').value);if(v>0)H.w[dk(cur)]=r1(v);else delete H.w[dk(cur)];save('health',H);render();toast('Weight saved')}});
-document.addEventListener('submit',e=>{if(e.target.id==='keyform'){e.preventDefault();const k=$('#keyin').value.trim();if(!/^sk-ant-/.test(k)){toast('That does not look like a Claude API key (sk-ant-...)');return}try{localStorage.setItem(LS+'apikey',k)}catch(err){}toast('Key saved. Plate photos are on.');if($('#fbody'))fBody();else setSheet()}});
+document.addEventListener('submit',e=>{if(e.target.id==='keyform'){e.preventDefault();const k=$('#keyin').value.trim();if(!/^sk-ant-/.test(k)){toast('That does not look like a Claude API key (sk-ant-...)');return}const ok=setKey(k);toast(ok?'Key saved. Plate photos are on.':'Key works for now, but this phone is blocking saved data. See the warning at the top.');if($('#fbody'))fBody();else setSheet()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(['today','fit','food','health'].includes(v)&&v!==view){view=v;render()}});
 setInterval(()=>{if(view==='fit'&&day.workout&&!day.workout.end&&!document.activeElement?.dataset?.f)rFit()},60000);
 
+if(!storeOK){const w=document.createElement('div');w.setAttribute('role','alert');w.style.cssText='margin:12px 0 0;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--no) 14%,var(--bg));color:var(--ink);font-size:14px';w.innerHTML='<b>This phone isn\'t letting Dayline save data.</b> Your log and API key will be lost when you close the app. On iPhone: Settings → Apps → Safari → turn off <b>Block All Cookies</b>, and don\'t use Private Browsing. Then open Dayline from the home-screen icon.';document.querySelector('.app').insertBefore(w,document.querySelector('.view'))}
 render();
 
 /* ---------- connect to Claude storage ---------- */
