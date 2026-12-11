@@ -219,6 +219,33 @@ const MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec
 
 /* ---------- data ---------- */
 const FOODS=[["Egg, large","1 egg",72,6.3,.4,4.8],["Egg whites","1/2 cup",63,13,1,0],["Oatmeal, cooked","1 cup",166,6,28,3.6],["Greek yogurt, nonfat plain","170 g",100,17,6,.7],["Banana, medium","1 banana",105,1.3,27,.4],["Apple, medium","1 apple",95,.5,25,.3],["Blueberries","1 cup",84,1.1,21,.5],["Strawberries","1 cup",49,1,12,.5],["Whole wheat bread","1 slice",81,4,14,1.1],["White bread","1 slice",75,2.6,14,1],["Bagel, plain","1 bagel",277,11,55,1.4],["Peanut butter","2 tbsp",188,8,6,16],["Almonds","1 oz",164,6,6,14],["Milk, 2%","1 cup",122,8,12,4.8],["Whey protein","1 scoop",120,24,3,1.5],["Chicken breast, cooked","4 oz",187,35,0,4],["Ground beef 90/10, cooked","4 oz",245,30,0,13],["Salmon, cooked","4 oz",233,25,0,14],["Tuna, canned in water","1 can",120,26,0,1],["Sirloin steak, cooked","4 oz",230,34,0,10],["Turkey breast, deli","2 oz",60,12,1,1],["Tofu, firm","1/2 cup",181,22,3.5,11],["White rice, cooked","1 cup",205,4.3,45,.4],["Brown rice, cooked","1 cup",216,5,45,1.8],["Pasta, cooked","1 cup",221,8,43,1.3],["Sweet potato, baked","1 medium",103,2.3,24,.2],["Potato, baked","1 medium",161,4.3,37,.2],["Quinoa, cooked","1 cup",222,8,39,3.6],["Black beans","1/2 cup",114,7.6,20,.5],["Broccoli","1 cup",31,2.5,6,.3],["Spinach, raw","2 cups",14,1.7,2.2,.2],["Mixed salad greens","2 cups",15,1.2,3,.2],["Avocado","1/2 fruit",120,1.5,6.4,11],["Olive oil","1 tbsp",119,0,0,13.5],["Butter","1 tbsp",102,.1,0,11.5],["Cheddar cheese","1 oz",114,7,.4,9.4],["Mozzarella, part skim","1 oz",72,7,.8,4.5],["Cottage cheese 2%","1/2 cup",92,12,5,2.5],["Flour tortilla, 8 in","1 tortilla",146,4,25,3.5],["Pizza, cheese","1 slice",285,12,36,10],["Cheeseburger","1 burger",535,28,40,29],["French fries","medium",365,4,48,17],["Chicken burrito bowl","1 bowl",650,45,70,21],["Chicken Caesar salad","1 bowl",470,38,14,29],["California roll","8 pieces",255,7,38,7],["Protein bar","1 bar",210,20,23,7],["Granola","1/2 cup",300,7,36,15],["Hummus","2 tbsp",70,2,4,5],["Dark chocolate 70%","1 oz",170,2.2,13,12],["Coffee, black","1 cup",2,.3,0,0],["Latte, 2% milk","16 oz",190,13,19,7],["Orange juice","1 cup",112,1.7,26,.5],["Cola","12 oz can",140,0,39,0],["Beer","12 oz",153,1.6,13,0],["Red wine","5 oz",125,.1,3.8,0]].map(a=>({name:a[0],serving:a[1],cal:a[2],p:a[3],c:a[4],f:a[5]}));
+const FOODS2=[
+["Chicken thigh, cooked","4 oz",232,28,0,13],["Rotisserie chicken","4 oz",220,31,0,10],["Ground turkey 93/7, cooked","4 oz",200,25,0,11],["Shrimp, cooked","4 oz",112,27,0,1],["Tilapia, cooked","4 oz",145,30,0,3],["Cod, cooked","4 oz",120,26,0,1],["Pork chop, cooked","4 oz",230,32,0,11],["Bacon","2 slices",86,6,0,7],["Breakfast sausage","2 links",170,9,1,14],["Ham, deli","2 oz",60,10,2,1.5],["Beef jerky","1 oz",80,11,6,1],["Scrambled eggs","2 eggs",180,12,2,14],
+["Rolled oats, dry","1/2 cup",150,5,27,3],["Cheerios","1 cup",100,3,20,2],["Pancakes","2 medium",180,5,28,5],["Waffle, frozen","2 waffles",190,4,30,6],["English muffin","1 muffin",130,5,26,1],["Rice cake","1 cake",35,1,7,0.3],["Croissant","1 medium",230,5,26,12],["Blueberry muffin","1 muffin",420,6,58,18],["Donut, glazed","1 donut",240,3,31,11],["Cookie, chocolate chip","1 large",220,2,30,11],
+["Cream cheese","1 tbsp",50,1,1,5],["Mayonnaise","1 tbsp",94,0,0,10],["Ketchup","1 tbsp",20,0,5,0],["Ranch dressing","2 tbsp",130,0,2,13],["BBQ sauce","2 tbsp",70,0,17,0],["Honey","1 tbsp",64,0,17,0],["Maple syrup","2 tbsp",104,0,27,0],["Sugar","1 tsp",16,0,4,0],["Salsa","2 tbsp",10,0,2,0],["Sour cream","2 tbsp",60,1,1,6],
+["Orange","1 medium",62,1.2,15,0.2],["Grapes","1 cup",104,1,27,0.2],["Pineapple","1 cup",82,1,22,0.2],["Watermelon","1 cup",46,1,12,0.2],["Mango","1 cup",99,1.4,25,0.6],["Raspberries","1 cup",64,1.5,15,0.8],["Carrots","1 cup",52,1,12,0.3],["Cucumber","1 cup",16,0.7,4,0.1],["Tomato","1 medium",22,1,5,0.2],["Bell pepper","1 medium",30,1,7,0.3],["Corn","1 cup",134,5,29,2],["Green beans","1 cup",35,2,8,0.3],["Peas","1 cup",117,8,21,0.6],["Mushrooms","1 cup",15,2,2,0.2],["Cauliflower","1 cup",27,2,5,0.3],["Asparagus","1 cup",27,3,5,0.2],["Kale","2 cups",15,1.3,2.6,0.2],
+["Chickpeas","1/2 cup",134,7,22,2],["Lentils, cooked","1/2 cup",115,9,20,0.4],["Edamame","1 cup",188,18,14,8],["Walnuts","1 oz",185,4,4,18],["Cashews","1 oz",157,5,9,12],["Peanuts","1 oz",161,7,5,14],["Trail mix","1/4 cup",175,5,16,11],["Popcorn, air-popped","3 cups",93,3,19,1],["Potato chips","1 oz",152,2,15,10],["Pretzels","1 oz",108,3,23,1],["Ice cream, vanilla","1/2 cup",137,2,16,7],["String cheese","1 stick",80,7,1,6],
+["Premier Protein shake","1 bottle",160,30,4,3],["Fairlife Core Power 26g","1 bottle",170,26,8,4.5],["Gatorade","20 oz",140,0,36,0],["Energy drink","16 oz can",210,0,54,0],["Almond milk, unsweetened","1 cup",30,1,1,2.5],["Oat milk","1 cup",120,3,16,5],
+["Spaghetti with meat sauce","1.5 cups",500,24,62,16],["Mac and cheese","1 cup",380,14,44,16],["Lasagna","1 piece",400,24,36,18],["Fried rice","1 cup",240,6,35,8],["Pad thai","1 plate",650,25,80,25],["Chicken pho","1 bowl",450,30,60,8],["Ramen, instant","1 package",380,8,52,14],["Grilled cheese","1 sandwich",370,13,30,22],["Peanut butter and jelly sandwich","1 sandwich",380,12,48,16],["Turkey sandwich","1 sandwich",350,24,38,10],["Hot dog with bun","1",290,10,24,17],["Fried chicken","1 breast",360,34,13,19],["Chicken wings","6 wings",430,38,0,30],["Chicken nuggets","6 pieces",280,14,16,18],["Beef tacos","2 tacos",400,20,30,22],["Chicken burrito","1 burrito",720,40,80,25],["Chicken salad","1 cup",380,28,6,27],["Steak and potatoes","1 plate",650,45,40,32],
+["Chipotle chicken","4 oz",180,32,0,7,"meat burrito bowl"],["Chipotle steak","4 oz",150,21,1,6,"meat burrito bowl"],["Chipotle barbacoa","4 oz",170,24,2,7,"meat burrito bowl"],["Chipotle carnitas","4 oz",210,23,0,12,"meat burrito bowl"],["Chipotle sofritas","4 oz",150,8,9,10,"tofu burrito bowl"],["Chipotle white rice","4 oz",210,4,40,4,"cilantro lime burrito bowl"],["Chipotle brown rice","4 oz",210,4,36,6,"burrito bowl"],["Chipotle black beans","4 oz",130,8,22,1.5,"burrito bowl"],["Chipotle pinto beans","4 oz",130,8,21,1.5,"burrito bowl"],["Chipotle fajita veggies","2 oz",20,1,5,0,"burrito bowl"],["Chipotle fresh tomato salsa","4 oz",25,0,4,0,"pico burrito bowl"],["Chipotle corn salsa","4 oz",80,3,16,1.5,"burrito bowl"],["Chipotle green chili salsa","2 oz",15,0,4,0,"tomatillo burrito bowl"],["Chipotle red chili salsa","2 oz",30,0,4,1,"tomatillo burrito bowl"],["Chipotle sour cream","2 oz",110,2,2,9,"burrito bowl"],["Chipotle cheese","1 oz",110,6,1,8,"burrito bowl"],["Chipotle guacamole","4 oz",230,2,8,22,"guac burrito bowl"],["Chipotle queso blanco","2 oz",120,5,4,9,"burrito bowl"],["Chipotle lettuce","1 oz",5,0,1,0,"burrito bowl"],["Chipotle flour tortilla (burrito)","1 tortilla",320,8,50,9,"burrito"],["Chipotle chips","1 bag",540,7,73,25],["Chipotle chicken burrito bowl","rice, beans, chicken, salsa, cheese, lettuce",735,52,80,20,"typical bowl"],["Chipotle chicken burrito","rice, beans, chicken, salsa, cheese",1055,60,130,29,"typical"],
+["McDonald's Big Mac","1 sandwich",590,25,46,34,"mcdonalds"],["McDonald's Quarter Pounder with Cheese","1 sandwich",520,30,42,26,"mcdonalds"],["McDonald's McChicken","1 sandwich",400,14,39,21,"mcdonalds"],["McDonald's Chicken McNuggets","10 pieces",410,23,26,24,"mcdonalds"],["McDonald's fries","medium",320,5,43,15,"mcdonalds"],["McDonald's Egg McMuffin","1 sandwich",310,17,30,13,"mcdonalds"],["McDonald's hash brown","1",140,1,15,8,"mcdonalds"],
+["Chick-fil-A Chicken Sandwich","1 sandwich",420,29,41,18,"chick fil a cfa"],["Chick-fil-A Spicy Chicken Sandwich","1 sandwich",450,28,45,19,"chick fil a cfa"],["Chick-fil-A Grilled Chicken Sandwich","1 sandwich",390,28,44,12,"chick fil a cfa"],["Chick-fil-A Nuggets","8 count",250,27,11,11,"chick fil a cfa"],["Chick-fil-A Grilled Nuggets","8 count",130,25,1,3,"chick fil a cfa"],["Chick-fil-A Waffle Fries","medium",420,5,45,24,"chick fil a cfa"],["Chick-fil-A Sauce","1 packet",140,0,6,13,"chick fil a cfa"],
+["Starbucks Caffe Latte, 2%","grande",190,13,19,7],["Starbucks Iced Caramel Macchiato","grande",250,10,37,7],["Starbucks Pink Drink","grande",140,1,27,2.5],["Starbucks Cold Brew","grande",5,0,0,0],["Starbucks Bacon & Gruyere Egg Bites","2 bites",300,19,9,20],["Starbucks Turkey Bacon Egg White Sandwich","1 sandwich",230,17,26,5],
+["Subway Turkey Breast sub","6 inch",280,18,46,3.5],["Subway Italian B.M.T. sub","6 inch",410,19,46,16],["Taco Bell Crunchy Taco","1 taco",170,8,13,9],["Taco Bell Chicken Quesadilla","1",510,26,37,27],["Taco Bell Crunchwrap Supreme","1",530,16,71,21],["Taco Bell Bean Burrito","1",350,13,54,9],["Panda Express Orange Chicken","1 entree",490,25,51,23],["Panda Express Chow Mein","1 side",510,13,80,20],["Panda Express Fried Rice","1 side",520,11,85,16],["Panda Express Broccoli Beef","1 entree",150,9,13,7],["Panda Express Grilled Teriyaki Chicken","1 entree",300,36,8,13]
+].map(a=>({name:a[0],serving:a[1],cal:a[2],p:a[3],c:a[4],f:a[5],k:a[6]||''}));
+FOODS.forEach(f=>f.st=1);FOODS.push(...FOODS2);
+const NORM=s=>String(s).toLowerCase().replace(/[’'`]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim();
+const ALIAS={db:'dumbbell',bb:'barbell',ohp:'overhead press',rdl:'romanian deadlift',kb:'kettlebell',pb:'peanut butter',oj:'orange juice',mcd:'mcdonalds',mcdonald:'mcdonalds',cfa:'chick fil a',chickfila:'chick fil a',guac:'guacamole',pbj:'peanut butter jelly'};
+function score(q,text){
+  const qn=NORM(q).split(' ').map(t=>ALIAS[t]||t).join(' '),n=NORM(text);if(!qn)return 1;
+  if(n===qn)return 1000;
+  const qt=qn.split(' '),w=n.split(' ');let s=0,hit=0;
+  if(n.startsWith(qn))s+=500;else if((' '+n).includes(' '+qn))s+=300;
+  for(const t of qt){const t1=t.length>3&&t.endsWith('s')?t.slice(0,-1):t;const i=w.findIndex(x=>x.startsWith(t1));if(i>=0){hit++;s+=40-Math.min(i,10)*2}else if(n.includes(t1)){hit++;s+=10}}
+  if(hit<qt.length)return s>=300?s:0;
+  return Math.round(s+100-Math.min(n.length,100)/25);
+}
+
 
 const LIB={
  Chest:{c:["Barbell bench press","Incline dumbbell press","Machine chest press","Weighted dips"],i:["Dumbbell fly","Cable crossover","Push-ups to failure","Pec deck"],w:"Arm circles, band pull-aparts, 2 light bench sets"},
@@ -230,6 +257,9 @@ const LIB={
  "Full body":{c:["Deadlift","Thrusters","Clean and press","Goblet squat"],i:["Kettlebell swings","Renegade rows","Farmer carry","Push-ups"],w:"Jump rope 3 min, inchworms, world's greatest stretch"}
 };
 const GROUPS=Object.keys(LIB);
+const EXTRA={Chest:["Dumbbell bench press","Incline barbell bench press","Decline bench press","Smith machine bench press","Landmine press","Svend press"],Back:["T-bar row","Chest-supported row","Machine row","Inverted row","Rack pull","Barbell shrug","Dumbbell shrug","Pullover"],Legs:["Front squat","Hack squat","Hip thrust","Sumo deadlift","Step-ups","Seated calf raise","Glute bridge","Hip abduction machine","Hip adduction machine","Nordic curl","Sissy squat","Smith machine squat"],Shoulders:["Dumbbell shoulder press","Machine shoulder press","Cable lateral raise","Reverse pec deck","Landmine shoulder press","Lu raise"],Arms:["Preacher curl","Cable curl","Concentration curl","Spider curl","Reverse curl","Skull crushers","Rope pushdown","Triceps kickback","Bench dips","Diamond push-ups","Wrist curl"],Core:["Crunches","Bicycle crunch","Lying leg raise","Mountain climbers","Hollow hold","Cable woodchopper","Sit-ups","Decline sit-ups","V-ups"],Cardio:["Treadmill run","Incline treadmill walk","StairMaster","Rowing machine","Stationary bike","Elliptical","Jump rope","Assault bike","Sled push","Swimming"]};
+const ALLEX=(()=>{const m=new Map();for(const g in LIB)[...LIB[g].c,...LIB[g].i].forEach(n=>m.has(n)||m.set(n,g));for(const g in EXTRA)EXTRA[g].forEach(n=>m.has(n)||m.set(n,g));return[...m].map(([n,g])=>({n,g}))})();
+
 const FIN=["Plank 3 × 45 s","Burpees, 8 every minute for 5 min","Kettlebell swings 4 × 15","Mountain climbers 4 × 30 s","Farmer carry 4 × 40 m","Bike sprints 6 × 20 s on / 40 s off"];
 const MEALS=["Breakfast","Lunch","Dinner","Snacks"];
 const DEF={habits:[{id:"h1",name:"Drink 3 L of water"},{id:"h2",name:"Read 20 minutes"},{id:"h3",name:"10,000 steps"},{id:"h4",name:"No sugary drinks"},{id:"h5",name:"In bed by 11"}],goal:{cal:2200,p:160,c:220,f:70},unit:"lb",recent:[],lifts:{}};
@@ -550,8 +580,8 @@ function foodSheet(){
 function fBody(){
   const b=$('#fbody');if(!b)return;
   if(ftab==='search'){
-    b.innerHTML=`<input type="search" id="fq" placeholder="Search foods, e.g. chicken, rice, banana" autocomplete="off"><div id="fres"></div>`;
-    fSearch();$('#fq').addEventListener('input',fSearch);
+    b.innerHTML=`<input type="search" id="fq" placeholder="Search foods, e.g. chicken, Chipotle bowl" enterkeyhint="search" autocomplete="off"><div id="fres"></div>`;
+    fSearch();$('#fq').addEventListener('input',fSearch);$('#fq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(!pending.length)aiFood($('#fq').value.trim());else $('#fq').blur()}});
   }else if(ftab==='quick'){
     b.innerHTML=`<form id="qform"><label class="lbl" for="qn">Name</label><input type="text" id="qn" placeholder="e.g. Homemade chili">
     <div class="g2"><div><label class="lbl" for="qc">Calories</label><input type="number" id="qc" inputmode="numeric" required></div><div><label class="lbl" for="qp">Protein g</label><input type="number" id="qp" inputmode="decimal"></div><div><label class="lbl" for="qcb">Carbs g</label><input type="number" id="qcb" inputmode="decimal"></div><div><label class="lbl" for="qf">Fat g</label><input type="number" id="qf" inputmode="decimal"></div></div>
@@ -575,14 +605,37 @@ function fBody(){
     $('#codeform').addEventListener('submit',e=>{e.preventDefault();const c=$('#codein').value.replace(/\D/g,'');if(c.length>=6)lookup(c)});
   }
 }
+function resBtn(f,i){return`<button class="res" data-a="pickfood" data-i="${i}"><div class="t">${esc(f.name)}<small>${esc(f.serving)} · P ${r0(f.p)} · C ${r0(f.c)} · F ${r0(f.f)}</small></div><span class="kc">${r0(f.cal)}</span></button>`}
 function fSearch(){
-  const q=($('#fq')?.value||'').toLowerCase().trim();
-  const rec=S.set.recent.filter(r=>!q||r.name.toLowerCase().includes(q));
-  const lib=FOODS.filter(f=>!q||f.name.toLowerCase().includes(q)).filter(f=>!rec.some(r=>r.name===f.name));
-  const L=[...rec.map(r=>({...r,rec:1})),...lib].slice(0,40);
+  const q=($('#fq')?.value||'').trim();
+  const rec=S.set.recent.map(r=>({...r,rec:1}));let L;
+  if(!q)L=[...rec,...FOODS.filter(f=>!rec.some(r=>r.name===f.name))].slice(0,40);
+  else{const seen=new Set();L=[...rec,...FOODS].map((f,ix)=>{const nm=score(q,f.name);return[f,Math.round(Math.max(nm>0?nm+(f.st?30:0)+(f.rec?40:0):0,score(q,f.name+' '+(f.k||''))*0.7)),ix]}).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]||a[2]-b[2]).map(x=>x[0]).filter(f=>!seen.has(f.name)&&seen.add(f.name)).slice(0,60)}
   pending=L;
-  $('#fres').innerHTML=(!q&&rec.length?'<p class="note">Recent foods first</p>':'')+(L.length?L.map((f,i)=>`<button class="res" data-a="pickfood" data-i="${i}"><div class="t">${esc(f.name)}<small>${esc(f.serving)} · P ${r0(f.p)} · C ${r0(f.c)} · F ${r0(f.f)}</small></div><span class="kc">${r0(f.cal)}</span></button>`).join(''):'<p class="empty">No match. Try Photo AI, Quick add or Scan barcode.</p>');
+  const more=q?`<button class="addf" data-a="aifood">${(getKey()?'Ask Claude about':'Search the online food database for')} “${esc(q)}”</button>`:'';
+  $('#fres').innerHTML=(!q&&rec.length?'<p class="note">Recent foods first</p>':'')+(L.length?L.map(resBtn).join(''):`<p class="empty">No match in the food list.</p>`)+more+(q&&/chipotle|mcdonald|chick|starbucks|subway|taco bell|panda/i.test(q)?'<p class="note">Restaurant values are about, from published menus.</p>':'');
 }
+async function aiFood(q){
+  if(!q)return;const o=$('#fres');const spin=t=>`<div style="display:flex;gap:12px;align-items:center;padding:16px 0"><div class="spin"></div><span>${t}</span></div>`;
+  if(getKey()){
+    o.innerHTML=spin('Asking Claude…');
+    try{const r=await ask(`You are a nutrition database for a calorie tracker. The person searched for: "${q.replace(/"/g,"'").slice(0,120)}". List up to 8 foods that best match what they most likely ate. When a restaurant or brand is named, use its published nutrition for standard portions. Give each food's serving and its nutrition for that serving (macros in grams). The note is one short sentence.`);
+      const it=(r?.items||[]).filter(x=>x&&x.name).map(x=>({name:String(x.name),serving:String(x.serving||'1 serving'),cal:+x.cal||0,p:+x.p||0,c:+x.c||0,f:+x.f||0}));
+      if(!it.length){o.innerHTML='<p class="empty">Claude found nothing for that. Try Quick add.</p>';return}
+      pending=it;o.innerHTML=`<p class="note">From Claude: estimates, check against the menu or label.${r.note?' '+esc(r.note):''}</p>`+it.map(resBtn).join('');
+    }catch(e){aiErrTo(o,e)}
+    return;
+  }
+  o.innerHTML=spin('Searching Open Food Facts…');
+  try{
+    const r=await fetch('https://world.openfoodfacts.org/cgi/search.pl?search_simple=1&action=process&json=1&page_size=20&fields=product_name,brands,serving_size,nutriments&search_terms='+encodeURIComponent(q));
+    const j=await r.json();
+    const it=(j.products||[]).map(P=>{const n=P.nutriments||{},hs=n['energy-kcal_serving']!=null;const g=k=>{const v=n[k+(hs?'_serving':'_100g')];return v==null||v===''?0:+v};const kc=g('energy-kcal');if(!P.product_name||!kc)return null;return{name:[String(P.brands||'').split(',')[0].trim(),P.product_name].filter(Boolean).join(' '),serving:hs?(P.serving_size||'1 serving'):'100 g',cal:r0(kc),p:r1(g('proteins')),c:r1(g('carbohydrates')),f:r1(g('fat'))}}).filter(Boolean).slice(0,15);
+    if(!it.length){o.innerHTML='<p class="empty">Nothing found online either. Try Quick add, or Photo AI.</p>';return}
+    pending=it;o.innerHTML='<p class="note">Packaged foods from Open Food Facts.</p>'+it.map(resBtn).join('');
+  }catch(e){o.innerHTML='<p class="empty">Could not reach the online food database. Check your connection.</p>'}
+}
+function aiErrTo(o,e){const m={badkey:'Your API key was not accepted. Check it in Settings.',rate_limited:'Too many requests just now. Try again in a minute.',credit:'Your Anthropic account is out of credit.',offline:'Could not reach Claude. Check your connection.'}[e?.code]||'Claude could not look that up. Try Quick add.';o.innerHTML=`<p class="empty">${esc(m)}</p>`}
 function qtySheet(f){
   pending=[f];
   openSheet(f.name,`<p class="sub">${esc(f.serving)} per serving</p>
@@ -699,13 +752,28 @@ function habSheet(){
   <form class="add" id="habform"><input type="text" id="habin" placeholder="New habit, e.g. Stretch 10 min" autocomplete="off"><button class="btn">Add</button></form><p class="note">Removing a habit keeps its past check-ins.</p>`);
   $('#habform').addEventListener('submit',e=>{e.preventDefault();const v=$('#habin').value.trim();if(!v)return;S.set.habits.push({id:nid(),name:v.slice(0,80)});saveSet();habSheet();render()});
 }
+function exRow(x){return`<button class="res" data-a="pickex" data-n="${esc(x.n)}"><div class="t">${esc(x.n)}<small>${esc(x.g)}${S.set.lifts[x.n]?' · last '+esc(S.set.lifts[x.n]):''}</small></div></button>`}
 function exSheet(){
-  const gs=day.workout?.groups?.length?day.workout.groups:GROUPS;
-  openSheet('Add exercise',`<form class="add" id="exform"><input type="text" id="exin" placeholder="Type any exercise" autocomplete="off"><button class="btn">Add</button></form>
-  ${gs.map(g=>`<h2 style="margin-top:18px;font-size:16px">${esc(g)}</h2>${[...LIB[g].c,...LIB[g].i].map(n=>`<button class="res" data-a="pickex" data-n="${esc(n)}"><div class="t">${esc(n)}</div></button>`).join('')}`).join('')}`);
-  $('#exform').addEventListener('submit',e=>{e.preventDefault();const v=$('#exin').value.trim();if(v)addEx(v.slice(0,60))});
+  openSheet('Add exercise',`<input type="search" id="exq" placeholder="Search, e.g. arnold press" autocomplete="off" enterkeyhint="done"><div id="exres"></div>`);
+  const run=()=>{
+    const q=$('#exq').value.trim(),cust=(S.set.customEx||[]).map(n=>({n,g:'Your exercises'}));
+    const pool=[...cust,...ALLEX.filter(x=>!cust.some(c=>NORM(c.n)===NORM(x.n)))];let h='';
+    if(q){
+      const r=pool.map(x=>[x,score(q,x.n+' '+x.g)+(S.set.lifts[x.n]?15:0)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,40).map(x=>x[0]);
+      const add=r.some(x=>NORM(x.n)===NORM(q))||ALIAS[NORM(q)]?'':`<button class="res" data-a="pickex" data-n="${esc(q)}"><div class="t">+ Add “${esc(q)}”<small>As a new exercise</small></div></button>`;
+      h=r.length?r.map(exRow).join('')+add:add;
+    }else{
+      const done=new Set();const sec=(t,L)=>{L=L.filter(x=>!done.has(x.n));L.forEach(x=>done.add(x.n));return L.length?`<h2 style="margin-top:16px;font-size:16px">${esc(t)}</h2>`+L.map(exRow).join(''):''};
+      const recent=Object.keys(S.set.lifts).reverse().slice(0,8).map(n=>pool.find(x=>x.n===n)||{n,g:'Recent'});
+      h=sec('Recent',recent)+sec('Your exercises',cust);
+      const gs=day.workout?.groups?.length?day.workout.groups:[];
+      [...gs,...Object.keys(EXTRA).filter(g=>!gs.includes(g)),...GROUPS.filter(g=>!gs.includes(g)&&!EXTRA[g])].forEach(g=>h+=sec(g,pool.filter(x=>x.g===g)));
+    }
+    $('#exres').innerHTML=h;
+  };
+  run();$('#exq').addEventListener('input',run);$('#exq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#exq').blur()}});setTimeout(()=>$('#exq')?.focus(),60);
 }
-function addEx(n){day.workout.ex.push({name:n,target:'3 × 10',rest:75,sets:[0,1,2].map(()=>({w:'',r:'',d:0}))});saveDay();closeSheet();render()}
+function addEx(n){if(!ALLEX.some(x=>NORM(x.n)===NORM(n))&&!(S.set.customEx||[]).some(c=>NORM(c)===NORM(n))){S.set.customEx=[...(S.set.customEx||[]),n].slice(-50);saveSet()}day.workout.ex.push({name:n,target:'3 × 10',rest:75,sets:[0,1,2].map(()=>({w:'',r:'',d:0}))});saveDay();closeSheet();render()}
 function setSheet(){
   const g=S.set.goal;
   openSheet('Goals and settings',`<form id="sform"><div class="g2"><div><label class="lbl" for="gc">Daily calories</label><input type="number" id="gc" value="${g.cal}"></div><div><label class="lbl" for="gp">Protein g</label><input type="number" id="gp" value="${g.p}"></div><div><label class="lbl" for="gcb">Carbs g</label><input type="number" id="gcb" value="${g.c}"></div><div><label class="lbl" for="gf">Fat g</label><input type="number" id="gf" value="${g.f}"></div></div>
@@ -751,6 +819,7 @@ document.addEventListener('click',async e=>{
   else if(a==='food'){fmeal=d.m||guessMeal();ftab=d.t;foodSheet()}
   else if(a==='fmeal'){fmeal=d.m;foodSheet()}
   else if(a==='ftab'){ftab=d.t;foodSheet()}
+  else if(a==='aifood')aiFood($('#fq')?.value.trim());
   else if(a==='pickfood')qtySheet(pending[+d.i]);
   else if(a==='addpending'){fmeal=$('#qm').value;addFood(pending[0],+$('#qq').value||1)}
   else if(a==='addscan'){const f={...pending[0],cal:+$('#sc').value||pending[0].cal};addFood(f,+$('#sq').value||1)}
